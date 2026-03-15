@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coach Mbengue — CSS Academy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f9ff;--white:#fff;--dark:#1a1d2e;--muted:#6b7280;
+  --pur:#7c6af7;--pur-l:#ede9fe;--pur-d:#5b4fd4;
+  --teal:#0ea5a0;--teal-l:#ccfbf1;
+  --amb:#f59e0b;--amb-l:#fef3c7;
+  --grn:#10b981;--grn-l:#d1fae5;
+  --red:#ef4444;--red-l:#fee2e2;
+  --blu:#3b82f6;--blu-l:#dbeafe;
+  --pnk:#ec4899;--pnk-l:#fce7f3;
+  --ora:#f97316;--ora-l:#ffedd5;
+  --font:'Nunito',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--dark);min-height:100vh}
+.prog-wrap{background:var(--pur-l);height:5px;position:fixed;top:0;left:0;right:0;z-index:999}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--pur),var(--pnk));transition:width .4s}
+.nav{background:var(--white);border-bottom:2px solid var(--pur-l);padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:98;box-shadow:0 2px 14px rgba(124,106,247,.1)}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-ico{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--pur),var(--pnk));display:flex;align-items:center;justify-content:center;font-size:18px}
+.brand-name{font-size:13px;font-weight:900;color:var(--dark);line-height:1.2}
+.brand-name span{color:var(--pur);display:block;font-size:10px;font-weight:700}
+.ntabs{display:flex;gap:5px;flex-wrap:wrap;flex:1}
+.ntab{padding:6px 11px;border-radius:20px;border:2px solid transparent;font-size:11px;font-weight:800;cursor:pointer;background:var(--bg);color:var(--muted);font-family:var(--font);transition:all .15s;display:flex;align-items:center;gap:4px}
+.ntab:hover{border-color:var(--pur-l);color:var(--pur)}
+.ntab.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+.nbadge{width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;background:rgba(255,255,255,.25);flex-shrink:0}
+.ntab:not(.on) .nbadge{background:var(--pur-l);color:var(--pur)}
+.main{max-width:900px;margin:0 auto;padding:20px 16px}
+.lecon{display:none}.lecon.on{display:block}
+.lcard{background:var(--white);border-radius:16px;border:2px solid var(--pur-l);overflow:hidden;margin-bottom:12px;box-shadow:0 2px 18px rgba(124,106,247,.07)}
+.lhdr{padding:15px 20px;display:flex;align-items:flex-start;gap:12px}
+.lico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.ltag{font-size:9.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.ltitle{font-size:16px;font-weight:900;color:var(--dark)}
+.lsub{font-size:12px;color:var(--muted);margin-top:2px}
+.step{border-top:2px solid var(--pur-l)}
+.shdr{padding:11px 20px;display:flex;align-items:center;gap:9px;cursor:pointer;transition:background .15s;user-select:none}
+.shdr:hover{background:var(--pur-l)}
+.snum{width:24px;height:24px;border-radius:50%;background:var(--pur);color:#fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stitle{font-size:13px;font-weight:800;flex:1;color:var(--dark)}
+.sbadge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:10px;flex-shrink:0}
+.be{background:var(--blu-l);color:var(--blu)}.bx{background:var(--pur-l);color:var(--pur)}
+.bt{background:var(--amb-l);color:var(--amb)}.bc{background:var(--grn-l);color:var(--grn)}
+.bq{background:var(--pnk-l);color:var(--pnk)}
+.sarr{color:var(--muted);font-size:10px;transition:transform .2s;flex-shrink:0}
+.sarr.o{transform:rotate(90deg)}
+.sbody{display:none;padding:14px 20px 18px;border-top:1px solid var(--pur-l)}
+.sbody.o{display:block}
+.etxt{font-size:13px;line-height:1.9;color:#374151;margin-bottom:10px}
+.etxt b{color:var(--pur);font-weight:800}
+.hl{font-family:var(--mono);font-size:11px;background:var(--pur-l);color:var(--pur-d);padding:1px 5px;border-radius:4px}
+.mbox{background:var(--amb-l);border-left:4px solid var(--amb);border-radius:0 8px 8px 0;padding:10px 13px;margin:9px 0;font-size:12.5px;line-height:1.75;color:#78350f}
+.mbox .mlbl{font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.07em;color:var(--amb);margin-bottom:4px}
+.mbox b{color:#92400e;font-weight:800}
+.gbox{background:var(--teal-l);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:10px 13px;margin:9px 0;font-size:12.5px;color:#134e4a;line-height:1.75}
+.gbox b{font-weight:800}
+.wbox{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:10px 13px;margin:9px 0;font-size:12.5px;color:#7f1d1d;line-height:1.75}
+.wbox .wlbl{font-size:9.5px;font-weight:900;text-transform:uppercase;letter-spacing:.07em;color:var(--red);margin-bottom:4px}
+.cb{background:#1e2030;border-radius:10px;padding:12px 14px;margin:9px 0;font-family:var(--mono);font-size:11.5px;line-height:1.85;overflow-x:auto;position:relative}
+.cb .cbl{position:absolute;top:6px;right:9px;font-size:9px;font-weight:700;color:#4a5568;letter-spacing:.05em;text-transform:uppercase}
+.cl{display:block;white-space:pre}
+.kw{color:#c792ea}.fn{color:#82aaff}.str{color:#c3e88d}.nm{color:#f78c6c}.cm{color:#546e7a;font-style:italic}.op{color:#89ddff}.vr{color:#eeffff}.pr{color:#ffcb6b}.sel{color:#f07178}.prop{color:#b2ccd6}.val{color:#c3e88d}
+.tc{width:100%;border-collapse:collapse;margin:9px 0;font-size:12px}
+.tc th{background:var(--pur);color:#fff;padding:7px 10px;text-align:left;font-weight:800}
+.tc td{padding:7px 10px;border-bottom:1px solid var(--pur-l);font-size:12px}
+.tc tr:last-child td{border-bottom:none}
+.tc tr:nth-child(even) td{background:var(--bg)}
+.tc code{font-family:var(--mono);font-size:10.5px;background:var(--pur-l);color:var(--pur-d);padding:1px 5px;border-radius:3px}
+.tok{color:var(--grn);font-weight:700}.twarn{color:var(--red);font-weight:700}
+
+/* EDITOR */
+.editor-panel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.editor-col{}
+.elabel{font-size:9.5px;font-weight:900;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px;display:flex;align-items:center;gap:5px}
+.elabel-dot{width:9px;height:9px;border-radius:50%}
+.ced{width:100%;background:#1e2030;color:#eeffff;border:2px solid #3d4466;border-radius:8px;padding:11px 13px;font-family:var(--mono);font-size:11.5px;line-height:1.85;resize:vertical;min-height:180px;outline:none;tab-size:2;transition:border-color .2s;font-weight:500}
+.ced:focus{border-color:var(--pur)}
+.ced-full{grid-column:1/-1}
+.rrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.btnrun{padding:8px 18px;background:var(--pur);color:#fff;border:none;border-radius:20px;font-size:12.5px;font-weight:900;font-family:var(--font);cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s}
+.btnrun::before{content:'▶';font-size:8px}
+.btnrun:hover{background:var(--pur-d)}
+.btnrst{padding:8px 13px;background:var(--white);color:var(--muted);border:2px solid #e5e7eb;border-radius:20px;font-size:11.5px;font-weight:700;font-family:var(--font);cursor:pointer}
+.btnrst:hover{border-color:var(--muted);color:var(--dark)}
+
+/* PREVIEW */
+.preview-wrap{margin:6px 0;border:2px solid #e5e7eb;border-radius:10px;overflow:hidden;background:#fff}
+.preview-titlebar{background:#f8f9fa;border-bottom:1px solid #e5e7eb;padding:6px 12px;display:flex;align-items:center;gap:8px}
+.ptdots{display:flex;gap:5px}
+.ptdot{width:10px;height:10px;border-radius:50%}
+.pt-url{flex:1;background:#e5e7eb;border-radius:20px;padding:3px 10px;font-size:10px;color:var(--muted);font-family:var(--mono)}
+.pframe{width:100%;border:none;display:block;background:#fff}
+
+/* RESPONSIVE VIEWER */
+.resp-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0 6px;padding:10px;background:var(--pur-l);border-radius:10px}
+.resp-label{font-size:11px;font-weight:800;color:var(--pur);margin-right:4px}
+.resp-btn{padding:5px 11px;border-radius:20px;border:2px solid var(--pur);font-size:11px;font-weight:800;cursor:pointer;background:transparent;color:var(--pur);font-family:var(--font);transition:all .15s;display:flex;align-items:center;gap:4px}
+.resp-btn:hover,.resp-btn.on{background:var(--pur);color:#fff}
+.resp-size-info{font-size:10px;font-weight:700;color:var(--pur-d);margin-left:auto;font-family:var(--mono)}
+.resp-container{overflow-x:auto;overflow-y:hidden;border:2px solid #e5e7eb;border-radius:10px;background:#ddd;padding:8px;transition:all .3s}
+.resp-inner{background:#fff;margin:0 auto;transition:all .3s;border-radius:4px;overflow:hidden}
+.resp-frame{width:100%;border:none;display:block;background:#fff;transition:height .3s}
+
+/* QUIZ */
+.qq{font-size:13px;font-weight:800;color:var(--dark);margin-bottom:10px;line-height:1.5}
+.qopts{display:flex;flex-direction:column;gap:6px}
+.qopt{padding:10px 13px;background:var(--bg);border:2px solid #e5e7eb;border-radius:9px;font-size:12.5px;font-family:var(--font);cursor:pointer;text-align:left;font-weight:700;transition:all .15s;color:var(--dark)}
+.qopt:hover:not(:disabled){border-color:var(--pur);background:var(--pur-l);color:var(--pur)}
+.qopt.good{background:var(--grn-l)!important;border-color:var(--grn)!important;color:#065f46!important}
+.qopt.bad{background:var(--red-l)!important;border-color:var(--red)!important;color:#7f1d1d!important}
+.qfb{margin-top:9px;padding:10px 13px;border-radius:9px;font-size:12.5px;font-weight:700;line-height:1.55;display:none}
+.qfb.ok{background:var(--grn-l);color:#064e3b;border:1.5px solid #6ee7b7;display:block}
+.qfb.ko{background:var(--red-l);color:#7f1d1d;border:1.5px solid #fca5a5;display:block}
+@media(max-width:640px){.editor-panel{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="prog-wrap"><div class="prog-bar" id="prog" style="width:20%"></div></div>
+<div class="nav">
+  <div class="brand">
+    <div class="brand-ico">🎨</div>
+    <div class="brand-name">Coach Mbengue<span>CSS Academy</span></div>
+  </div>
+  <div class="ntabs" id="ntabs"></div>
+</div>
+<div class="main" id="main"></div>
+
+<script>
+// ── HELPERS ──
+const sel=t=>`<span class="sel">${t}</span>`;
+const prop=t=>`<span class="prop">${t}</span>`;
+const val=t=>`<span class="val">${t}</span>`;
+const cm=t=>`<span class="cm">${t}</span>`;
+const op=t=>`<span class="op">${t}</span>`;
+const kw=t=>`<span class="kw">${t}</span>`;
+const ln=c=>`<span class="cl">${c}</span>`;
+
+// ══════════════════════════════════════════════════════
+const LESSONS = [
+
+// ══════════════ LEÇON 1 : FLEXBOX ══════════════
+{
+  id:1,ico:'📐',icobg:'#ede9fe',icoc:'#7c6af7',tag:'Leçon 1',tagc:'var(--pur)',
+  title:'Flexbox',sub:'Aligner et organiser les éléments en ligne ou en colonne',
+  steps:[
+    {type:'e',title:"C'est quoi Flexbox ?",badge:'Explication',bc:'be',html:`
+<div class="etxt">Flexbox est un système CSS qui permet de <b>disposer des éléments côte à côte</b>, de les centrer, de les espacer — sans se battre avec des calculs compliqués de pixels.</div>
+<div class="mbox"><div class="mlbl">🧺 Métaphore — Le panier de linge</div>Imagine un panier de linge (le <b>container</b>). Tu poses des vêtements dedans (les <b>enfants</b>). Flexbox, c'est toi qui décides : est-ce qu'ils sont en <b>ligne</b> ou en <b>colonne</b> ? Serrés ou <b>espacés</b> ? Centrés ou collés à gauche ?</div>
+<div class="gbox"><b>🎯 Ce que tu vas apprendre :</b><br>• <span class="hl">display: flex</span> — activer Flexbox sur le container<br>• <span class="hl">flex-direction</span> — ligne ou colonne<br>• <span class="hl">justify-content</span> — aligner sur l'axe principal (horizontal)<br>• <span class="hl">align-items</span> — aligner sur l'axe croisé (vertical)<br>• <span class="hl">gap</span> — espace entre les éléments<br>• <span class="hl">flex: 1</span> — un enfant qui prend tout l'espace</div>
+<div class="etxt"><b>Vocabulaire clé :</b><br>• Le <b>container</b> = la boîte parent (celle qui a display:flex)<br>• Les <b>enfants</b> = les éléments à l'intérieur du container<br>• <b>Axe principal</b> = direction de flex (horizontal par défaut)<br>• <b>Axe croisé</b> = la direction perpendiculaire (vertical par défaut)</div>`
+    },
+    {type:'x',title:'Les propriétés Flexbox une par une',badge:'Exemple',bc:'bx',html:`
+<table class="tc"><tr><th>Propriété</th><th>Valeurs principales</th><th>Ce que ça fait</th></tr>
+<tr><td><code>display: flex</code></td><td>—</td><td>Active Flexbox sur le container</td></tr>
+<tr><td><code>flex-direction</code></td><td><code>row</code> | <code>column</code></td><td>Éléments en ligne (→) ou en colonne (↓)</td></tr>
+<tr><td><code>justify-content</code></td><td><code>center</code> <code>space-between</code> <code>space-around</code> <code>flex-start</code> <code>flex-end</code></td><td>Aligner sur l'axe PRINCIPAL (horizontal)</td></tr>
+<tr><td><code>align-items</code></td><td><code>center</code> <code>flex-start</code> <code>flex-end</code> <code>stretch</code></td><td>Aligner sur l'axe CROISÉ (vertical)</td></tr>
+<tr><td><code>gap</code></td><td><code>16px</code> <code>1rem</code></td><td>Espace entre les enfants</td></tr>
+<tr><td><code>flex-wrap: wrap</code></td><td>—</td><td>Revenir à la ligne si trop plein</td></tr>
+<tr><td><code>flex: 1</code></td><td>—</td><td>Enfant prend tout l'espace disponible</td></tr>
+</table>
+<div class="cb"><span class="cbl">Exemple — menu de navigation</span>
+${ln(cm('/* Le container flex */'))}
+${ln(sel('nav')+op(' {'))}
+${ln('  '+prop('display')+op(': ')+val('flex')+op(';'))}
+${ln('  '+prop('justify-content')+op(': ')+val('space-between')+op(';')+'  '+cm('/* logo à gauche, liens à droite */'))}
+${ln('  '+prop('align-items')+op(': ')+val('center')+op(';')+'          '+cm('/* centrer verticalement */'))}
+${ln('  '+prop('padding')+op(': ')+val('0 20px')+op(';'))}
+${ln('  '+prop('height')+op(': ')+val('60px')+op(';'))}
+${ln(op('}'))}
+${ln('')}
+${ln(cm('/* Les liens grandissent pour remplir */'))}
+${ln(sel('.liens')+op(' {'))}
+${ln('  '+prop('display')+op(': ')+val('flex')+op(';'))}
+${ln('  '+prop('gap')+op(': ')+val('24px')+op(';'))}
+${ln(op('}'))}
+</div>`
+    },
+    {type:'t',title:'À toi de jouer — menu de navigation',badge:'Exercice',bc:'bt',eid:'f1',
+      consigne:`<div class="etxt"><b>Consigne :</b> Tu vois un menu de navigation. Modifie le CSS pour :<br>1. Mettre le logo à gauche et les liens à droite avec <span class="hl">justify-content: space-between</span><br>2. Centrer verticalement avec <span class="hl">align-items: center</span><br>3. Essaie aussi <span class="hl">justify-content: center</span> pour tout centrer !</div>`,
+      html:`<nav class="navbar">
+  <div class="logo">🎨 Coach Mbengue</div>
+  <div class="liens">
+    <a href="#">Flexbox</a>
+    <a href="#">Grid</a>
+    <a href="#">Position</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<div class="cards">
+  <div class="card">📐 Flexbox</div>
+  <div class="card">🗂️ Grid</div>
+  <div class="card">📍 Position</div>
+</div>`,
+      css:`.navbar {
+  display: flex;
+  justify-content: flex-start; /* ← change moi ! */
+  align-items: flex-start;     /* ← change moi ! */
+  background: #1a1d2e;
+  padding: 0 20px;
+  height: 60px;
+  gap: 20px;
+}
+
+.logo {
+  color: #7c6af7;
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.liens {
+  display: flex;
+  gap: 20px;
+}
+
+.liens a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cards {
+  display: flex;
+  justify-content: flex-start; /* ← essaie center, space-between */
+  gap: 12px;                   /* ← change l'espace */
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #ede9fe;
+  color: #5b4fd4;
+  padding: 20px 28px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 14px;
+}`
+    },
+    {type:'c',title:'Correction',badge:'Correction',bc:'bc',html:`
+<div class="cb"><span class="cbl">Solution — navbar parfaite</span>
+${ln(sel('.navbar')+op(' {'))}
+${ln('  '+prop('display')+op(': ')+val('flex')+op(';'))}
+${ln('  '+prop('justify-content')+op(': ')+val('space-between')+op(';')+'  '+cm('/* logo ← → liens */'))}
+${ln('  '+prop('align-items')+op(': ')+val('center')+op(';')+'          '+cm('/* centrer en hauteur */'))}
+${ln('  '+prop('background')+op(': ')+val('#1a1d2e')+op(';'))}
+${ln('  '+prop('padding')+op(': ')+val('0 20px')+op(';'))}
+${ln('  '+prop('height')+op(': ')+val('60px')+op(';'))}
+${ln(op('}'))}
+</div>
+<div class="etxt"><b>✅ À retenir :</b><br>• <span class="hl">justify-content</span> = axe horizontal ←→<br>• <span class="hl">align-items</span> = axe vertical ↑↓<br>• <span class="hl">space-between</span> = premier à gauche, dernier à droite<br>• <span class="hl">gap</span> remplace les vieux margin entre enfants</div>`
+    },
+    {type:'q',title:'Mini Quiz',badge:'Quiz',bc:'bq',
+      q:"Quelle propriété CSS centre les éléments HORIZONTALEMENT dans un flex container ?",
+      opts:["align-items: center","text-align: center","justify-content: center","flex-direction: center"],
+      ans:2,expl:"✅ justify-content gère l'axe principal (horizontal par défaut). Pour centrer verticalement, c'est align-items: center."
+    }
+  ]
+},
+
+// ══════════════ LEÇON 2 : CSS GRID ECOMMERCE ══════════════
+{
+  id:2,ico:'🛒',icobg:'#dbeafe',icoc:'#3b82f6',tag:'Leçon 2',tagc:'var(--blu)',
+  title:'CSS Grid — Boutique',sub:'Créer une vraie grille de produits e-commerce',
+  steps:[
+    {type:'e',title:"C'est quoi CSS Grid ?",badge:'Explication',bc:'be',html:`
+<div class="etxt">CSS Grid est comme un <b>tableau invisible</b> que tu dessines sur ta page. Tu définis des <b>colonnes</b> et des <b>lignes</b>, et tu places tes éléments dans les cases. Parfait pour les boutiques en ligne !</div>
+<div class="mbox"><div class="mlbl">🏙️ Métaphore — Le plan d'appartement</div>CSS Grid c'est comme dessiner le plan d'un appartement. Tu définis d'abord les <b>murs</b> (colonnes et lignes). Ensuite tu places les <b>pièces</b> dans les cases. Certaines pièces font 1 case, d'autres s'étalent sur plusieurs !</div>
+<div class="gbox"><b>🎯 Ce que tu vas apprendre ici :</b><br>• <span class="hl">display: grid</span> — activer Grid<br>• <span class="hl">grid-template-columns</span> — définir les colonnes<br>• L'unité <span class="hl">fr</span> — fractions de l'espace<br>• <span class="hl">repeat()</span> — répéter des colonnes<br>• <span class="hl">grid-column: span N</span> — élément qui s'étale<br>• <span class="hl">gap</span> — espace entre les cases</div>
+<div class="etxt"><b>L'unité <span class="hl">fr</span> (fraction) :</b><br>• <span class="hl">1fr 1fr 1fr</span> = 3 colonnes égales (chacune 1/3)<br>• <span class="hl">2fr 1fr</span> = colonne gauche 2x plus large<br>• <span class="hl">repeat(3, 1fr)</span> = raccourci pour 1fr 1fr 1fr<br>• <span class="hl">repeat(auto-fill, minmax(200px, 1fr))</span> = automatique !</div>`
+    },
+    {type:'x',title:'Code complet — grille de 6 produits',badge:'Exemple',bc:'bx',html:`
+<div class="etxt">Voici le code HTML et CSS d'une vraie boutique avec 6 produits :</div>
+<div class="cb"><span class="cbl">HTML — Structure</span>
+${ln(op('&lt;')+kw('div')+' class='+val('"boutique"')+op('&gt;'))}
+${ln('')}
+${ln('  '+cm('<!-- Bannière promotionnelle (span 3 colonnes) -->'))}
+${ln('  '+op('&lt;')+kw('div')+' class='+val('"banniere"')+op('&gt;')+'🔥 SOLDES -50%'+op('&lt;/')+kw('div')+op('&gt;'))}
+${ln('')}
+${ln('  '+cm('<!-- Produit 1 — vedette (span 2 colonnes) -->'))}
+${ln('  '+op('&lt;')+kw('div')+' class='+val('"produit vedette"')+op('&gt;'))}
+${ln('    '+op('&lt;')+kw('div')+' class='+val('"img"')+op('&gt;')+'👟'+op('&lt;/')+kw('div')+op('&gt;'))}
+${ln('    '+op('&lt;')+kw('h3')+op('&gt;')+'Air Max Pro'+op('&lt;/')+kw('h3')+op('&gt;'))}
+${ln('    '+op('&lt;')+kw('p')+' class='+val('"prix"')+op('&gt;')+'89 000 FCFA'+op('&lt;/')+kw('p')+op('&gt;'))}
+${ln('    '+op('&lt;')+kw('button')+op('&gt;')+'Ajouter au panier'+op('&lt;/')+kw('button')+op('&gt;'))}
+${ln('  '+op('&lt;/')+kw('div')+op('&gt;'))}
+${ln('')}
+${ln('  '+cm('<!-- Produits 2 à 6 — format normal -->'))}
+${ln('  '+cm('(même structure, sans class vedette)'))}
+${ln('')}
+${ln(op('&lt;/')+kw('div')+op('&gt;'))}
+</div>
+<div class="cb"><span class="cbl">CSS — La grille</span>
+${ln(sel('.boutique')+op(' {'))}
+${ln('  '+prop('display')+op(': ')+val('grid')+op(';'))}
+${ln('  '+prop('grid-template-columns')+op(': ')+val('repeat(3, 1fr)')+op(';')+'  '+cm('/* 3 colonnes égales */'))}
+${ln('  '+prop('gap')+op(': ')+val('20px')+op(';'))}
+${ln(op('}'))}
+${ln('')}
+${ln(cm('/* Bannière sur toute la largeur */'))}
+${ln(sel('.banniere')+op(' {'))}
+${ln('  '+prop('grid-column')+op(': ')+val('span 3')+op(';')+'   '+cm('/* occupe les 3 colonnes */'))}
+${ln(op('}'))}
+${ln('')}
+${ln(cm('/* Produit vedette sur 2 colonnes */'))}
+${ln(sel('.vedette')+op(' {'))}
+${ln('  '+prop('grid-column')+op(': ')+val('span 2')+op(';')+'   '+cm('/* occupe 2 colonnes */'))}
+${ln(op('}'))}
+</div>`
+    },
+    {type:'t',title:'À toi — crée ta boutique e-commerce !',badge:'Exercice',bc:'bt',eid:'g1',
+      consigne:`<div class="etxt"><b>Consigne :</b> Tu vois une vraie grille de boutique avec 6 produits. Modifie :<br>1. <span class="hl">grid-template-columns</span> : essaie <span class="hl">repeat(2, 1fr)</span> ou <span class="hl">repeat(4, 1fr)</span><br>2. Change <span class="hl">span 3</span> en <span class="hl">span 2</span> sur la bannière<br>3. Retire la class <span class="hl">vedette</span> du premier produit et observe<br>4. Change <span class="hl">gap</span> pour voir l'effet</div>`,
+      html:`<div class="boutique">
+
+  <!-- Bannière promotionnelle -->
+  <div class="banniere">
+    🔥 SOLDES — Jusqu'à 50% de réduction !
+  </div>
+
+  <!-- Produit 1 - VEDETTE (occupe 2 colonnes) -->
+  <div class="produit vedette">
+    <div class="badge-promo">-50%</div>
+    <div class="prod-img">👟</div>
+    <div class="prod-info">
+      <h3>Air Max Pro</h3>
+      <p class="desc">Chaussures de sport premium</p>
+      <div class="prix-row">
+        <span class="prix-old">178 000</span>
+        <span class="prix">89 000 FCFA</span>
+      </div>
+      <button class="btn-add">🛒 Ajouter au panier</button>
+    </div>
+  </div>
+
+  <!-- Produit 2 -->
+  <div class="produit">
+    <div class="prod-img">👕</div>
+    <div class="prod-info">
+      <h3>T-Shirt Classic</h3>
+      <p class="desc">100% coton bio</p>
+      <span class="prix">12 500 FCFA</span>
+      <button class="btn-add">🛒 Panier</button>
+    </div>
+  </div>
+
+  <!-- Produit 3 -->
+  <div class="produit">
+    <div class="prod-img">🎒</div>
+    <div class="prod-info">
+      <h3>Sac City Pack</h3>
+      <p class="desc">Imperméable 20L</p>
+      <span class="prix">35 000 FCFA</span>
+      <button class="btn-add">🛒 Panier</button>
+    </div>
+  </div>
+
+  <!-- Produit 4 -->
+  <div class="produit">
+    <div class="prod-img">⌚</div>
+    <div class="prod-info">
+      <h3>Montre Smart</h3>
+      <p class="desc">GPS + cardiaque</p>
+      <span class="prix">95 000 FCFA</span>
+      <button class="btn-add">🛒 Panier</button>
+    </div>
+  </div>
+
+  <!-- Produit 5 -->
+  <div class="produit">
+    <div class="prod-img">🕶️</div>
+    <div class="prod-info">
+      <h3>Lunettes UV</h3>
+      <p class="desc">Protection UV 400</p>
+      <span class="prix">18 000 FCFA</span>
+      <button class="btn-add">🛒 Panier</button>
+    </div>
+  </div>
+
+  <!-- Produit 6 -->
+  <div class="produit">
+    <div class="prod-img">🎧</div>
+    <div class="prod-info">
+      <h3>Casque Studio</h3>
+      <p class="desc">Son Hi-Fi sans fil</p>
+      <span class="prix">62 000 FCFA</span>
+      <button class="btn-add">🛒 Panier</button>
+    </div>
+  </div>
+
+</div>`,
+      css:`* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: sans-serif; background: #f0f4ff; padding: 16px; }
+
+/* ═══ LA GRILLE PRINCIPALE ═══ */
+.boutique {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* ← MODIFIE ICI ! */
+  gap: 16px;                              /* ← change l'espace */
+}
+
+/* Bannière : prend toute la largeur */
+.banniere {
+  grid-column: span 3; /* ← même nombre que les colonnes */
+  background: linear-gradient(135deg, #7c6af7, #ec4899);
+  color: white;
+  text-align: center;
+  padding: 18px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+/* Produit vedette : prend 2 colonnes */
+.vedette {
+  grid-column: span 2; /* ← essaie span 1 ou span 3 */
+  display: flex;
+  gap: 16px;
+}
+.vedette .prod-img {
+  font-size: 80px;
+  height: 140px;
+  width: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ede9fe;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.vedette .btn-add {
+  width: 100%;
+  padding: 10px;
+}
+
+/* Style commun des produits */
+.produit {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #e5e7eb;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.produit:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(124,106,247,.18);
+}
+
+.badge-promo {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ef4444;
+  color: white;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 4px 9px;
+  border-radius: 20px;
+}
+
+.prod-img {
+  background: #f7f8ff;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.prod-info {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prod-info h3 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1a1d2e;
+}
+
+.desc {
+  font-size: 11.5px;
+  color: #9ca3af;
+}
+
+.prix-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prix-old {
+  font-size: 11px;
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+.prix {
+  font-size: 15px;
+  font-weight: 900;
+  color: #7c6af7;
+}
+
+.btn-add {
+  background: #7c6af7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background 0.2s;
+}
+.btn-add:hover { background: #5b4fd4; }`
+    },
+    {type:'c',title:'Correction',badge:'Correction',bc:'bc',html:`
+<div class="etxt">Voici les règles clés à bien retenir pour CSS Grid :</div>
+<div class="cb"><span class="cbl">Résumé Grid</span>
+${ln(cm('/* Container Grid */'))}
+${ln(sel('.boutique')+op(' { ')+prop('display')+op(': ')+val('grid')+op('; ')+prop('grid-template-columns')+op(': ')+val('repeat(3, 1fr)')+op('; ')+prop('gap')+op(': ')+val('20px')+op('; }'))}
+${ln('')}
+${ln(cm('/* Élément qui s\'étale sur toute la largeur */'))}
+${ln(sel('.banniere')+op(' { ')+prop('grid-column')+op(': ')+val('span 3')+op('; }')+'   '+cm('/* 3 = nb de colonnes */'))}
+${ln('')}
+${ln(cm('/* Élément qui s\'étale sur 2 colonnes */'))}
+${ln(sel('.vedette')+op(' { ')+prop('grid-column')+op(': ')+val('span 2')+op('; }'))}
+${ln('')}
+${ln(cm('/* Grille responsive automatique */'))}
+${ln(sel('.boutique')+op(' { ')+prop('grid-template-columns')+op(': ')+val('repeat(auto-fill, minmax(200px, 1fr))')+op('; }'))}
+</div>
+<div class="etxt"><b>✅ Flexbox vs Grid :</b><br>• <span class="hl">Flexbox</span> = 1 direction (ligne ou colonne) → menus, boutons<br>• <span class="hl">Grid</span> = 2 directions (lignes ET colonnes) → boutiques, galeries, pages<br>• Les deux s'utilisent ensemble !</div>`
+    },
+    {type:'q',title:'Mini Quiz',badge:'Quiz',bc:'bq',
+      q:"Que signifie grid-column: span 3 sur un élément ?",
+      opts:["L'élément est dans la 3ème colonne","L'élément s'étale sur 3 colonnes","L'élément a 3px de bordure","L'élément répète 3 fois"],
+      ans:1,expl:"✅ span 3 = l'élément occupe 3 colonnes. Si la grille a 3 colonnes, span 3 = toute la largeur ! C'est parfait pour les bannières."
+    }
+  ]
+},
+
+// ══════════════ LEÇON 3 : POSITION AVEC NAVBAR ══════════════
+{
+  id:3,ico:'📍',icobg:'#fce7f3',icoc:'#ec4899',tag:'Leçon 3',tagc:'var(--pnk)',
+  title:'La Position CSS',sub:'Navbar fixe, badges, tooltips — tout contrôler',
+  steps:[
+    {type:'e',title:"C'est quoi la position CSS ?",badge:'Explication',bc:'be',html:`
+<div class="etxt">Par défaut, les éléments HTML se placent <b>les uns après les autres</b> comme du texte. La propriété <span class="hl">position</span> te permet de <b>sortir un élément du flux normal</b> et de le placer exactement où tu veux.</div>
+<div class="mbox"><div class="mlbl">🎭 Métaphore — La scène de théâtre</div>Les acteurs par défaut sont sur scène dans l'ordre (static). Mais certains acteurs ont des rôles spéciaux :<br>• <b>relative</b> = un acteur qui se décale légèrement de sa place<br>• <b>absolute</b> = un acteur qui sort de scène et se place dans les coulisses<br>• <b>fixed</b> = un acteur dans le public, il ne bouge jamais même si on fait défiler le rideau<br>• <b>sticky</b> = un acteur normal qui se colle au bord de scène quand on scroll</div>
+<div class="gbox"><b>🎯 Cas concrets que tu vas créer :</b><br>• <span class="hl">fixed</span> → navbar qui reste en haut pendant le scroll<br>• <span class="hl">absolute</span> → badge "NOUVEAU" sur une carte produit<br>• <span class="hl">absolute</span> → tooltip qui apparaît au survol<br>• <span class="hl">sticky</span> → header de tableau qui reste visible</div>
+<div class="wbox"><div class="wlbl">⚠️ La règle d'or de position: absolute</div>Un élément en <span class="hl">position: absolute</span> se place par rapport au <b>premier parent qui a position: relative</b>. Si aucun parent n'est positionné, il se place par rapport à toute la page !</div>`
+    },
+    {type:'x',title:'Les 5 positions expliquées avec du code',badge:'Exemple',bc:'bx',html:`
+<table class="tc"><tr><th>Valeur</th><th>Par rapport à quoi ?</th><th>Cas d'usage typique</th></tr>
+<tr><td><code>static</code></td><td>Flux normal (défaut)</td><td>Rien à changer, c'est la valeur de base</td></tr>
+<tr><td><code>relative</code></td><td>Sa position normale</td><td>Décaler légèrement + créer un parent pour absolute</td></tr>
+<tr><td><code>absolute</code></td><td>Parent positionné le + proche</td><td>Badges, icônes sur images, menus déroulants</td></tr>
+<tr><td><code>fixed</code></td><td>La fenêtre du navigateur</td><td>Navbar fixe, bouton "retour en haut", chat</td></tr>
+<tr><td><code>sticky</code></td><td>Le scroll de la page</td><td>Headers de tableau, sous-menu qui colle</td></tr>
+</table>
+<div class="cb"><span class="cbl">Les propriétés de placement</span>
+${ln(cm('/* Après position: relative/absolute/fixed, on utilise : */'))}
+${ln(prop('top')+op(': ')+val('10px')+op(';')+'      '+cm('/* distance depuis le bord HAUT */'))}
+${ln(prop('bottom')+op(': ')+val('10px')+op(';')+'   '+cm('/* distance depuis le bord BAS */'))}
+${ln(prop('left')+op(': ')+val('10px')+op(';')+'     '+cm('/* distance depuis le bord GAUCHE */'))}
+${ln(prop('right')+op(': ')+val('10px')+op(';')+'    '+cm('/* distance depuis le bord DROIT */'))}
+${ln(prop('z-index')+op(': ')+val('100')+op(';')+'   '+cm('/* qui passe PAR-DESSUS qui (+ grand = devant) */'))}
+${ln('')}
+${ln(cm('/* EXEMPLE : badge en haut à droite */'))}
+${ln(sel('.carte')+op(' { ')+prop('position')+op(': ')+val('relative')+op('; }')+'   '+cm('/* parent */'))}
+${ln(sel('.badge')+op(' {'))}
+${ln('  '+prop('position')+op(': ')+val('absolute')+op(';')+'  '+cm('/* sort du flux */'))}
+${ln('  '+prop('top')+op(': ')+val('8px')+op(';')+'           '+cm('/* 8px depuis le haut de .carte */'))}
+${ln('  '+prop('right')+op(': ')+val('8px')+op(';')+'         '+cm('/* 8px depuis la droite de .carte */'))}
+${ln(op('}'))}
+</div>`
+    },
+    {type:'t',title:'À toi — navbar fixe + badges + carte',badge:'Exercice',bc:'bt',eid:'p1',
+      consigne:`<div class="etxt"><b>Consigne :</b> Tu vois une page complète avec navbar et produits. Modifie le CSS pour voir les positions en action :<br>1. Change <span class="hl">position: static</span> en <span class="hl">position: fixed</span> sur la navbar — elle reste en haut !<br>2. Bouge le badge en changeant <span class="hl">top</span> et <span class="hl">right</span><br>3. Retire <span class="hl">position: relative</span> de .produit et observe où part le badge !</div>`,
+      html:`<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">🎨 CSS Academy</div>
+  <div class="nav-liens">
+    <a href="#">Accueil</a>
+    <a href="#">Boutique</a>
+    <a href="#">Contact</a>
+  </div>
+  <!-- Notification badge sur la navbar -->
+  <div class="nav-cart">
+    🛒
+    <span class="notif">3</span>
+  </div>
+</nav>
+
+<!-- CONTENU -->
+<div class="page-content">
+  <h1>Nos Produits</h1>
+  <div class="produits">
+
+    <!-- Carte produit avec badge -->
+    <div class="produit">
+      <span class="badge-new">NOUVEAU</span>
+      <span class="badge-promo">-30%</span>
+      <div class="prod-img">👟</div>
+      <div class="prod-info">
+        <h3>Air Max Pro</h3>
+        <p class="prix">89 000 FCFA</p>
+        <button>Acheter</button>
+      </div>
+    </div>
+
+    <div class="produit">
+      <span class="badge-stock">Dernier !</span>
+      <div class="prod-img">🎧</div>
+      <div class="prod-info">
+        <h3>Casque Studio</h3>
+        <p class="prix">62 000 FCFA</p>
+        <button>Acheter</button>
+      </div>
+    </div>
+
+    <div class="produit">
+      <div class="prod-img">⌚</div>
+      <div class="prod-info">
+        <h3>Montre Smart</h3>
+        <p class="prix">95 000 FCFA</p>
+        <button>Acheter</button>
+
+        <!-- Tooltip qui apparaît au survol -->
+        <div class="tooltip">
+          ✅ Livraison gratuite !
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bouton fixe en bas à droite -->
+  <div class="btn-top">↑</div>
+
+  <!-- Texte long pour scroller -->
+  <div class="lorem">
+    <p>Scrolle dans cet aperçu pour voir la navbar rester fixe en haut !</p>
+    <p style="margin-top:12px">La navbar a <strong>position: fixed</strong> et reste visible même quand tu fais défiler la page.</p>
+    <p style="margin-top:12px">Le bouton ↑ en bas à droite a aussi <strong>position: fixed</strong>.</p>
+    <p style="margin-top:300px;color:#aaa">Fin du contenu — tu vois encore la navbar ?</p>
+  </div>
+</div>`,
+      css:`* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: sans-serif; background: #f0f4ff; }
+
+/* ═══ NAVBAR ═══ */
+.navbar {
+  position: fixed;     /* ← ESSAIE: static, relative, sticky */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;        /* passe par-dessus tout le reste */
+
+  background: #1a1d2e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 56px;
+  gap: 16px;
+}
+
+.nav-logo { color: #7c6af7; font-weight: 900; font-size: 15px; }
+.nav-liens { display: flex; gap: 20px; }
+.nav-liens a { color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 600; }
+.nav-liens a:hover { color: white; }
+
+/* BADGE SUR LE PANIER (position absolute dans relative) */
+.nav-cart {
+  position: relative;   /* ← parent du badge .notif */
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+.notif {
+  position: absolute;
+  top: -6px;
+  right: -8px;          /* ← change ces valeurs ! */
+  background: #ef4444;
+  color: white;
+  font-size: 9px;
+  font-weight: 900;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ═══ CONTENU DE LA PAGE ═══ */
+.page-content {
+  padding: 72px 16px 20px; /* top: 72px pour ne pas être caché par la navbar fixed */
+}
+
+.page-content h1 {
+  font-size: 22px;
+  color: #1a1d2e;
+  margin-bottom: 16px;
+}
+
+.produits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+/* ═══ CARTE PRODUIT ═══ */
+.produit {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #e5e7eb;
+  position: relative;   /* ← IMPORTANT : parent des badges absolus */
+}
+/* Essaie de commenter position: relative ci-dessus
+   et observe où partent les badges ! */
+
+/* BADGES SUR LES PRODUITS (position absolute) */
+.badge-new {
+  position: absolute;
+  top: 10px;
+  left: 10px;           /* ← change top/left/right */
+  background: #7c6af7;
+  color: white;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+.badge-promo {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ef4444;
+  color: white;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+.badge-stock {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #f59e0b;
+  color: white;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+
+.prod-img {
+  background: #f7f8ff;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+}
+.prod-info {
+  padding: 12px;
+  position: relative;   /* ← parent du tooltip */
+}
+.prod-info h3 { font-size: 13px; font-weight: 800; margin-bottom: 5px; color: #1a1d2e; }
+.prix { font-size: 14px; font-weight: 900; color: #7c6af7; margin-bottom: 8px; }
+.prod-info button {
+  background: #7c6af7; color: white; border: none;
+  border-radius: 7px; padding: 7px 12px; font-size: 12px;
+  font-weight: 700; cursor: pointer; width: 100%;
+}
+
+/* TOOLTIP (position absolute, caché puis visible au survol) */
+.tooltip {
+  position: absolute;
+  bottom: 100%;         /* ← juste AU-DESSUS du bouton */
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a1d2e;
+  color: white;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+  opacity: 0;           /* caché par défaut */
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.prod-info button:hover + .tooltip,
+.prod-info:hover .tooltip {
+  opacity: 1;           /* visible au survol */
+}
+
+/* ═══ BOUTON FIXE ↑ ═══ */
+.btn-top {
+  position: fixed;      /* ← reste en bas à droite même en scrollant */
+  bottom: 20px;
+  right: 20px;
+  background: #7c6af7;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  z-index: 50;
+}
+
+.lorem { margin-top: 16px; }
+.lorem p { font-size: 13px; color: #6b7280; line-height: 1.7; }`
+    },
+    {type:'c',title:'Correction',badge:'Correction',bc:'bc',html:`
+<div class="etxt">Voici le résumé visuel des positions :</div>
+<div class="cb"><span class="cbl">Aide-mémoire complet</span>
+${ln(cm('/* STATIC : flux normal, pas besoin de top/left */'))}
+${ln(sel('.normal')+op(' { ')+prop('position')+op(': ')+val('static')+op('; }'))}
+${ln('')}
+${ln(cm('/* RELATIVE : décalage léger + crée un parent pour absolute */'))}
+${ln(sel('.carte')+op(' { ')+prop('position')+op(': ')+val('relative')+op('; }'))}
+${ln('')}
+${ln(cm('/* ABSOLUTE : se place dans son parent relative */'))}
+${ln(sel('.badge')+op(' { ')+prop('position')+op(': ')+val('absolute')+op('; ')+prop('top')+op(': ')+val('8px')+op('; ')+prop('right')+op(': ')+val('8px')+op('; }'))}
+${ln('')}
+${ln(cm('/* FIXED : reste en place même en scrollant */'))}
+${ln(sel('.navbar')+op(' { ')+prop('position')+op(': ')+val('fixed')+op('; ')+prop('top')+op(': ')+val('0')+op('; ')+prop('width')+op(': ')+val('100%')+op('; ')+prop('z-index')+op(': ')+val('100')+op('; }'))}
+${ln('')}
+${ln(cm('/* STICKY : normal puis colle en scrollant */'))}
+${ln(sel('.header-tab')+op(' { ')+prop('position')+op(': ')+val('sticky')+op('; ')+prop('top')+op(': ')+val('0')+op('; }'))}
+</div>
+<div class="etxt"><b>✅ À retenir :</b><br>• Toujours mettre <span class="hl">position: relative</span> sur le parent avant d'utiliser <span class="hl">absolute</span> sur l'enfant<br>• <span class="hl">z-index</span> gère qui passe par-dessus (plus grand = devant)<br>• <span class="hl">fixed</span> = par rapport à l'écran, <span class="hl">absolute</span> = par rapport au parent</div>`
+    },
+    {type:'q',title:'Mini Quiz',badge:'Quiz',bc:'bq',
+      q:"Pour placer un badge en haut à droite d'une carte avec position: absolute, que doit avoir la carte (le parent) ?",
+      opts:["display: flex","position: relative","overflow: hidden","z-index: 1"],
+      ans:1,expl:"✅ Exact ! Sans position: relative sur le parent, l'élément absolute se positionne par rapport à toute la page. C'est la règle d'or numéro 1 !"
+    }
+  ]
+},
+
+// ══════════════ LEÇON 4 : RESPONSIVE ══════════════
+{
+  id:4,ico:'📱',icobg:'#d1fae5',icoc:'#10b981',tag:'Leçon 4',tagc:'var(--grn)',
+  title:'Design Responsive',sub:'Redimensionne l\'écran et vois ta page s\'adapter',
+  steps:[
+    {type:'e',title:"C'est quoi le responsive ?",badge:'Explication',bc:'be',html:`
+<div class="etxt">Le <b>responsive design</b> c'est faire en sorte que ta page soit <b>belle sur tous les écrans</b> : ordinateur, tablette, téléphone. Une seule page, mais elle s'adapte !</div>
+<div class="mbox"><div class="mlbl">💧 Métaphore — L'eau dans un verre</div>L'eau prend la <b>forme de son contenant</b>. Le responsive, c'est pareil : ton contenu doit prendre la forme de l'écran. Grand écran = plusieurs colonnes. Petit écran = une seule colonne.</div>
+<div class="gbox"><b>🎯 Ce que tu vas apprendre :</b><br>• Les <span class="hl">media queries</span> — adapter selon la taille de l'écran<br>• L'approche <span class="hl">mobile-first</span> — commencer par le mobile<br>• Les unités relatives : <span class="hl">%</span>, <span class="hl">vw</span>, <span class="hl">vh</span>, <span class="hl">rem</span><br>• La balise meta viewport — obligatoire !</div>
+<div class="etxt"><b>Les breakpoints courants :</b></div>
+<table class="tc"><tr><th>Appareil</th><th>Largeur</th><th>Media query</th></tr>
+<tr><td>📱 Mobile</td><td>&lt; 768px</td><td>Pas besoin (mobile-first = défaut)</td></tr>
+<tr><td>📟 Tablette</td><td>768px – 1024px</td><td><code>@media (min-width: 768px)</code></td></tr>
+<tr><td>🖥️ Desktop</td><td>&gt; 1024px</td><td><code>@media (min-width: 1024px)</code></td></tr>
+</table>
+<div class="wbox"><div class="wlbl">⚠️ Balise obligatoire dans le HTML !</div><span class="hl">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span><br>Sans cette ligne, le mobile affiche la version desktop en tout petit !</div>`
+    },
+    {type:'x',title:'Les media queries expliquées',badge:'Exemple',bc:'bx',html:`
+<div class="cb"><span class="cbl">Mobile-first — structure type</span>
+${ln(cm('/* ─── MOBILE (défaut, sans media query) ─── */'))}
+${ln(sel('.grille')+op(' {'))}
+${ln('  '+prop('display')+op(': ')+val('grid')+op(';'))}
+${ln('  '+prop('grid-template-columns')+op(': ')+val('1fr')+op(';')+'      '+cm('/* 1 colonne sur mobile */'))}
+${ln('  '+prop('gap')+op(': ')+val('12px')+op(';'))}
+${ln(op('}'))}
+${ln(sel('.navbar')+op(' { ')+prop('font-size')+op(': ')+val('14px')+op('; }'))}
+${ln('')}
+${ln(cm('/* ─── TABLETTE : à partir de 768px ─── */'))}
+${ln(kw('@media')+op(' (min-width: 768px) {'))}
+${ln('  '+sel('.grille')+op(' { ')+prop('grid-template-columns')+op(': ')+val('1fr 1fr')+op('; }')+'  '+cm('/* 2 colonnes */'))}
+${ln('  '+sel('.navbar')+op(' { ')+prop('font-size')+op(': ')+val('15px')+op('; }'))}
+${ln(op('}'))}
+${ln('')}
+${ln(cm('/* ─── DESKTOP : à partir de 1024px ─── */'))}
+${ln(kw('@media')+op(' (min-width: 1024px) {'))}
+${ln('  '+sel('.grille')+op(' { ')+prop('grid-template-columns')+op(': ')+val('repeat(3, 1fr)')+op('; }')+'  '+cm('/* 3 col */'))}
+${ln(op('}'))}
+</div>
+<div class="etxt"><b>Les unités relatives :</b></div>
+<table class="tc"><tr><th>Unité</th><th>Signification</th><th>Exemple</th></tr>
+<tr><td><code>%</code></td><td>Pourcentage du parent</td><td><code>width: 50%</code> = moitié du parent</td></tr>
+<tr><td><code>vw</code></td><td>% de la largeur de l'écran</td><td><code>100vw</code> = toute la largeur</td></tr>
+<tr><td><code>vh</code></td><td>% de la hauteur de l'écran</td><td><code>100vh</code> = toute la hauteur</td></tr>
+<tr><td><code>rem</code></td><td>Relatif à la police racine (16px)</td><td><code>1.5rem</code> = 24px</td></tr>
+</table>`
+    },
+    {type:'resp',title:'Simule différentes tailles d\'écran !',badge:'Exercice',bc:'bt',eid:'r1',
+      consigne:`<div class="etxt"><b>Consigne :</b> Clique sur les boutons 📱 Téléphone, 📟 Tablette, 🖥️ Desktop pour voir comment la page s'adapte. Ensuite modifie le code CSS et observe comment les media queries changent la mise en page !</div>`,
+      fullcode:`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: sans-serif; background: #f0f4ff; }
+
+/* ── NAVBAR ── */
+.navbar {
+  background: #1a1d2e;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-logo { color: #7c6af7; font-weight: 900; font-size: 16px; }
+.nav-liens { display: none; gap: 20px; } /* ← caché sur mobile */
+.nav-liens a { color: white; text-decoration: none; font-size: 13px; font-weight: 600; }
+.hamburger { color: white; font-size: 22px; cursor: pointer; }
+
+@media (min-width: 600px) {
+  .nav-liens { display: flex; } /* ← visible sur tablette+ */
+  .hamburger { display: none; }
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #7c6af7, #ec4899);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+.hero h1 { font-size: 24px; margin-bottom: 8px; }
+.hero p { font-size: 14px; opacity: .85; margin-bottom: 20px; }
+.hero-btn {
+  background: white; color: #7c6af7;
+  border: none; border-radius: 20px;
+  padding: 10px 24px; font-size: 14px; font-weight: 900; cursor: pointer;
+}
+
+@media (min-width: 600px) {
+  .hero h1 { font-size: 32px; }
+  .hero p { font-size: 16px; }
+}
+
+/* ── GRILLE DE PRODUITS ── */
+.section { padding: 20px; }
+.section h2 { font-size: 18px; margin-bottom: 14px; color: #1a1d2e; }
+
+.grille {
+  display: grid;
+  grid-template-columns: 1fr;        /* mobile : 1 colonne */
+  gap: 12px;
+}
+
+@media (min-width: 480px) {
+  .grille { grid-template-columns: 1fr 1fr; }   /* téléphone large : 2 */
+}
+
+@media (min-width: 800px) {
+  .grille { grid-template-columns: repeat(3, 1fr); } /* tablette : 3 */
+}
+
+@media (min-width: 1000px) {
+  .grille { grid-template-columns: repeat(4, 1fr); } /* desktop : 4 */
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #e5e7eb;
+}
+.card-img {
+  height: 100px;
+  background: #f7f8ff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 42px;
+  border-bottom: 2px solid #e5e7eb;
+}
+.card-body { padding: 12px; }
+.card-body h3 { font-size: 13px; font-weight: 800; color: #1a1d2e; margin-bottom: 4px; }
+.card-body .prix { font-size: 14px; font-weight: 900; color: #7c6af7; margin-bottom: 8px; }
+.card-body button {
+  width: 100%; padding: 8px;
+  background: #7c6af7; color: white;
+  border: none; border-radius: 7px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: #1a1d2e;
+  color: #9ca3af;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;   /* mobile : 1 colonne */
+  gap: 16px;
+  text-align: center;
+  font-size: 12px;
+}
+@media (min-width: 600px) {
+  .footer { grid-template-columns: repeat(3, 1fr); text-align: left; }
+}
+.footer h4 { color: white; margin-bottom: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">🎨 CSS Academy</div>
+  <div class="nav-liens">
+    <a href="#">Accueil</a>
+    <a href="#">Boutique</a>
+    <a href="#">À propos</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="hamburger">☰</div>
+</nav>
+
+<div class="hero">
+  <h1>Apprends le CSS 🚀</h1>
+  <p>Coach Mbengue t'apprend à créer des sites web magnifiques</p>
+  <button class="hero-btn">Commencer maintenant</button>
+</div>
+
+<div class="section">
+  <h2>🛍️ Nos produits phares</h2>
+  <div class="grille">
+    <div class="card"><div class="card-img">👟</div><div class="card-body"><h3>Air Max Pro</h3><p class="prix">89 000 FCFA</p><button>Acheter</button></div></div>
+    <div class="card"><div class="card-img">🎒</div><div class="card-body"><h3>Sac City</h3><p class="prix">35 000 FCFA</p><button>Acheter</button></div></div>
+    <div class="card"><div class="card-img">⌚</div><div class="card-body"><h3>Montre Smart</h3><p class="prix">95 000 FCFA</p><button>Acheter</button></div></div>
+    <div class="card"><div class="card-img">🎧</div><div class="card-body"><h3>Casque Pro</h3><p class="prix">62 000 FCFA</p><button>Acheter</button></div></div>
+    <div class="card"><div class="card-img">👕</div><div class="card-body"><h3>T-Shirt</h3><p class="prix">12 500 FCFA</p><button>Acheter</button></div></div>
+    <div class="card"><div class="card-img">🕶️</div><div class="card-body"><h3>Lunettes</h3><p class="prix">18 000 FCFA</p><button>Acheter</button></div></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div><h4>🎨 CSS Academy</h4><p>Apprendre le CSS avec Coach Mbengue</p></div>
+  <div><h4>Liens</h4><p>Accueil · Cours · Contact</p></div>
+  <div><h4>Contact</h4><p>coach@mbengue.com</p></div>
+</footer>
+
+</body>
+</html>`
+    },
+    {type:'c',title:'Correction',badge:'Correction',bc:'bc',html:`
+<div class="cb"><span class="cbl">Structure d'un CSS responsive mobile-first</span>
+${ln(cm('/* 1. Styles MOBILES par défaut (sans @media) */'))}
+${ln(sel('.grille')+op(' { ')+prop('grid-template-columns')+op(': ')+val('1fr')+op('; }')+'  '+cm('/* 1 colonne */'))}
+${ln('')}
+${ln(cm('/* 2. Tablette 768px */'))}
+${ln(kw('@media')+op(' (min-width: 768px) {'))}
+${ln('  '+sel('.grille')+op(' { ')+prop('grid-template-columns')+op(': ')+val('1fr 1fr')+op('; }'))}
+${ln(op('}'))}
+${ln('')}
+${ln(cm('/* 3. Desktop 1024px */'))}
+${ln(kw('@media')+op(' (min-width: 1024px) {'))}
+${ln('  '+sel('.grille')+op(' { ')+prop('grid-template-columns')+op(': ')+val('repeat(3, 1fr)')+op('; }'))}
+${ln(op('}'))}
+</div>
+<div class="etxt"><b>✅ Les 3 règles d'or :</b><br>1. Toujours mettre la balise <span class="hl">meta viewport</span> dans le HTML<br>2. Commencer par le <b>mobile</b> (styles par défaut)<br>3. Utiliser <span class="hl">@media (min-width: ...)</span> pour agrandir progressivement</div>`
+    },
+    {type:'q',title:'Mini Quiz',badge:'Quiz',bc:'bq',
+      q:"Que signifie l'approche 'mobile-first' en CSS responsive ?",
+      opts:["On crée d'abord une app mobile","On écrit d'abord les styles pour mobile, puis on adapte aux grands écrans","On utilise uniquement des pixels","On désactive le CSS sur desktop"],
+      ans:1,expl:"✅ Mobile-first = les styles par défaut sont pour mobile. On ajoute @media (min-width: ...) pour les écrans plus grands. C'est plus simple et plus performant !"
+    }
+  ]
+},
+
+// ══════════════ LEÇON 5 : BOOTSTRAP ══════════════
+{
+  id:5,ico:'🅱️',icobg:'#fef3c7',icoc:'#f59e0b',tag:'Leçon 5',tagc:'var(--amb)',
+  title:'Bootstrap',sub:'Construire vite avec des classes CSS prêtes à l\'emploi',
+  steps:[
+    {type:'e',title:"C'est quoi Bootstrap ?",badge:'Explication',bc:'be',html:`
+<div class="etxt">Bootstrap est une <b>bibliothèque CSS</b> créée par Twitter. Elle te donne des centaines de classes CSS <b>déjà prêtes</b> : boutons, grilles, cartes, alertes... Tu n'as plus à tout écrire toi-même !</div>
+<div class="mbox"><div class="mlbl">🛒 Métaphore — Le supermarché CSS</div>Imagine que tu veux cuisiner (faire un site). Tu peux tout faire maison (écrire tout ton CSS). Ou tu vas au <b>supermarché Bootstrap</b> et tu prends des ingrédients déjà préparés : <code>btn btn-primary</code> = bouton bleu prêt, <code>card</code> = carte prête, <code>container</code> = mise en page prête !</div>
+<div class="gbox"><b>🎯 Ce que tu vas apprendre :</b><br>• Comment installer Bootstrap (1 ligne !)<br>• La grille Bootstrap : <span class="hl">container → row → col-</span><br>• Les composants : boutons, cartes, alertes, badges<br>• Les classes utilitaires (espacement, couleurs, texte)</div>
+<div class="etxt"><b>Comment installer Bootstrap ?</b><br>Colle ce lien dans ton HTML et Bootstrap est disponible :<br><span class="hl">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"&gt;</span></div>
+<div class="etxt"><b>La grille Bootstrap — 12 colonnes :</b><br>Bootstrap divise la page en <b>12 colonnes invisibles</b>. Chaque élément prend un certain nombre de colonnes.<br>• <span class="hl">col-12</span> = toute la largeur (12/12)<br>• <span class="hl">col-6</span> = moitié (6/12)<br>• <span class="hl">col-4</span> = un tiers (4/12)<br>• <span class="hl">col-md-6</span> = moitié à partir de tablette (768px)</div>`
+    },
+    {type:'x',title:'Les classes Bootstrap à connaître',badge:'Exemple',bc:'bx',html:`
+<table class="tc"><tr><th>Catégorie</th><th>Classes</th><th>Ce que ça fait</th></tr>
+<tr><td>Mise en page</td><td><code>container</code> <code>row</code> <code>col-6</code> <code>col-md-4</code></td><td>Grille responsive 12 colonnes</td></tr>
+<tr><td>Espacement</td><td><code>m-3</code> <code>p-4</code> <code>mt-2</code> <code>mb-3</code> <code>px-4</code></td><td>margin/padding (1=4px, 2=8px, 3=16px, 4=24px, 5=48px)</td></tr>
+<tr><td>Boutons</td><td><code>btn btn-primary</code> <code>btn-success</code> <code>btn-danger</code> <code>btn-outline-primary</code></td><td>Boutons avec couleurs sémantiques</td></tr>
+<tr><td>Alertes</td><td><code>alert alert-success</code> <code>alert-warning</code> <code>alert-danger</code></td><td>Boîtes de message colorées</td></tr>
+<tr><td>Badges</td><td><code>badge bg-primary</code> <code>bg-success</code> <code>bg-danger</code></td><td>Petits labels colorés</td></tr>
+<tr><td>Cartes</td><td><code>card</code> <code>card-body</code> <code>card-title</code> <code>card-text</code></td><td>Carte avec ombre et bordure</td></tr>
+<tr><td>Texte</td><td><code>text-center</code> <code>text-primary</code> <code>text-muted</code> <code>fw-bold</code></td><td>Alignement, couleur, poids</td></tr>
+<tr><td>Flexbox</td><td><code>d-flex</code> <code>justify-content-center</code> <code>align-items-center</code> <code>gap-3</code></td><td>Flexbox sans CSS</td></tr>
+<tr><td>Responsive</td><td><code>d-none d-md-block</code></td><td>Caché sur mobile, visible tablette+</td></tr>
+</table>`
+    },
+    {type:'t',title:'À toi — construis avec Bootstrap !',badge:'Exercice',bc:'bt',eid:'b1',
+      consigne:`<div class="etxt"><b>Consigne :</b> Modifie le code Bootstrap ci-dessous :<br>1. Change <span class="hl">btn-primary</span> en <span class="hl">btn-success</span> ou <span class="hl">btn-danger</span> sur les boutons<br>2. Change <span class="hl">col-md-6</span> en <span class="hl">col-md-4</span> pour avoir 3 colonnes sur tablette<br>3. Essaie les classes d'espacement : <span class="hl">mt-4</span>, <span class="hl">p-3</span>, <span class="hl">mb-2</span><br>4. Change <span class="hl">alert-warning</span> en <span class="hl">alert-success</span></div>`,
+      fullcode:`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light p-3">
+
+  <div class="container">
+
+    <!-- Alerte (essaie alert-success, alert-danger) -->
+    <div class="alert alert-warning mb-4">
+      ⚠️ Bienvenue dans la leçon Bootstrap de Coach Mbengue !
+    </div>
+
+    <!-- Titre centré -->
+    <h1 class="text-center text-primary mb-4 fw-bold">
+      🎨 CSS Academy
+    </h1>
+    <p class="text-center text-muted mb-4">
+      Apprends à coder des sites magnifiques avec Coach Mbengue
+    </p>
+
+    <!-- GRILLE DE CARTES (chaque col-md-6 = 1/2 de la largeur sur tablette) -->
+    <div class="row g-3 mb-4">
+
+      <div class="col-12 col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="card-title">📐 Flexbox</h5>
+              <span class="badge bg-primary">Débutant</span>
+            </div>
+            <p class="card-text text-muted">
+              Aligner les éléments en ligne ou en colonne facilement.
+            </p>
+            <a href="#" class="btn btn-primary btn-sm">Commencer</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="card-title">🗂️ CSS Grid</h5>
+              <span class="badge bg-success">Intermédiaire</span>
+            </div>
+            <p class="card-text text-muted">
+              Créer des mises en page complexes en lignes et colonnes.
+            </p>
+            <a href="#" class="btn btn-primary btn-sm">Commencer</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="card-title">📍 Position</h5>
+              <span class="badge bg-warning text-dark">Intermédiaire</span>
+            </div>
+            <p class="card-text text-muted">
+              Placer précisément chaque élément sur la page.
+            </p>
+            <a href="#" class="btn btn-primary btn-sm">Commencer</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="card-title">📱 Responsive</h5>
+              <span class="badge bg-danger">Avancé</span>
+            </div>
+            <p class="card-text text-muted">
+              S'adapter à tous les écrans : mobile, tablette, desktop.
+            </p>
+            <a href="#" class="btn btn-primary btn-sm">Commencer</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOUTONS DE TOUTES LES COULEURS -->
+    <h5 class="fw-bold mb-3">Les boutons Bootstrap :</h5>
+    <div class="d-flex gap-2 flex-wrap mb-4">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-success">Success</button>
+      <button class="btn btn-danger">Danger</button>
+      <button class="btn btn-warning">Warning</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-outline-primary">Outline</button>
+    </div>
+
+    <!-- BADGES -->
+    <h5 class="fw-bold mb-3">Les badges Bootstrap :</h5>
+    <div class="d-flex gap-2 flex-wrap mb-4">
+      <span class="badge bg-primary">HTML</span>
+      <span class="badge bg-success">CSS</span>
+      <span class="badge bg-warning text-dark">JavaScript</span>
+      <span class="badge bg-danger">Bootstrap</span>
+      <span class="badge bg-secondary">React</span>
+    </div>
+
+    <!-- ALERTES -->
+    <h5 class="fw-bold mb-3">Les alertes Bootstrap :</h5>
+    <div class="alert alert-success">✅ Opération réussie !</div>
+    <div class="alert alert-danger">❌ Une erreur est survenue.</div>
+    <div class="alert alert-warning">⚠️ Attention, vérifiez vos données.</div>
+
+  </div>
+
+</body>
+</html>`
+    },
+    {type:'c',title:'Correction & récap final',badge:'Correction',bc:'bc',html:`
+<div class="etxt"><b>Les classes Bootstrap à retenir absolument :</b></div>
+<table class="tc"><tr><th>Catégorie</th><th>Classes clés</th></tr>
+<tr><td>Grille</td><td><code>container row col-12 col-md-6 col-lg-4</code></td></tr>
+<tr><td>Espacement</td><td><code>m-{n} p-{n} mt-{n} mb-{n} px-{n} py-{n}</code></td></tr>
+<tr><td>Boutons</td><td><code>btn btn-primary/success/danger/warning</code></td></tr>
+<tr><td>Alertes</td><td><code>alert alert-success/warning/danger/info</code></td></tr>
+<tr><td>Texte</td><td><code>text-center fw-bold text-muted text-primary</code></td></tr>
+<tr><td>Flexbox</td><td><code>d-flex justify-content-center align-items-center gap-3</code></td></tr>
+</table>
+<div class="etxt"><b>🎉 Tu as terminé CSS Academy avec Coach Mbengue !</b><br><br>Tu maîtrises maintenant :<br>• <span class="hl">Flexbox</span> → aligner en 1 direction (navbar, menus)<br>• <span class="hl">Grid</span> → mise en page 2D (boutiques, galeries)<br>• <span class="hl">Position</span> → placer précisément (badges, navbar fixe, tooltips)<br>• <span class="hl">Responsive</span> → s'adapter à tous les écrans<br>• <span class="hl">Bootstrap</span> → construire vite sans tout réécrire</div>`
+    },
+    {type:'q',title:'Quiz Final',badge:'Quiz',bc:'bq',
+      q:"Comment créer 3 colonnes égales avec Bootstrap dans une row ?",
+      opts:["3 divs avec class col","3 divs avec class col-4 (4+4+4=12)","3 divs avec class col-3","3 divs avec class grid-3"],
+      ans:1,expl:"✅ col-4 car 4+4+4 = 12 (Bootstrap divise tout en 12 colonnes). Tu peux aussi utiliser col qui prend automatiquement la place disponible !"
+    }
+  ]
+}
+];
+
+// ══════════════════════════════════════════════════════
+// MOTEUR
+// ══════════════════════════════════════════════════════
+let curL = 0;
+
+function buildNav(){
+  const c = document.getElementById('ntabs');
+  LESSONS.forEach((l,i)=>{
+    const b = document.createElement('button');
+    b.className = 'ntab'+(i===0?' on':'');
+    b.innerHTML = `<span class="nbadge">${l.id}</span>${l.title}`;
+    b.onclick = ()=>{
+      curL=i;
+      document.querySelectorAll('.ntab').forEach((x,j)=>x.classList.toggle('on',j===i));
+      document.querySelectorAll('.lecon').forEach((x,j)=>x.classList.toggle('on',j===i));
+      document.getElementById('prog').style.width=((i+1)/LESSONS.length*100)+'%';
+      window.scrollTo({top:0,behavior:'smooth'});
+    };
+    c.appendChild(b);
+  });
+}
+
+function buildAll(){
+  const main = document.getElementById('main');
+  LESSONS.forEach((l,li)=>{
+    const lecon = document.createElement('div');
+    lecon.className='lecon'+(li===0?' on':'');
+    lecon.innerHTML=`<div class="lcard">
+<div class="lhdr" style="background:linear-gradient(135deg,${l.icobg},var(--white))">
+  <div class="lico" style="background:${l.icobg};color:${l.icoc}">${l.ico}</div>
+  <div><div class="ltag" style="color:${l.tagc}">${l.tag}</div>
+  <div class="ltitle">${l.title}</div><div class="lsub">${l.sub}</div></div>
+</div>
+<div id="ss${li}"></div></div>`;
+    main.appendChild(lecon);
+    l.steps.forEach((s,si)=>{
+      const key=`${li}_${si}`;
+      const icons={e:'💡',x:'👀',t:'✏️',c:'✅',q:'🧩',resp:'📱'};
+      const div=document.createElement('div');
+      div.className='step';
+      div.innerHTML=`<div class="shdr" onclick="tog('${key}')">
+<div class="snum">${si+1}</div>
+<div class="stitle">${icons[s.type]||'✏️'} ${s.title}</div>
+<span class="sbadge ${s.bc}">${s.badge}</span>
+<span class="sarr" id="ar${key}">▶</span></div>
+<div class="sbody" id="sb${key}"></div>`;
+      document.getElementById('ss'+li).appendChild(div);
+    });
+    setTimeout(()=>tog(`${li}_0`),80);
+  });
+}
+
+function tog(key){
+  const body=document.getElementById('sb'+key);
+  const arr=document.getElementById('ar'+key);
+  const isOpen=body.classList.contains('o');
+  if(isOpen){body.classList.remove('o');arr.classList.remove('o');return;}
+  body.classList.add('o');arr.classList.add('o');
+  if(body.dataset.built)return;
+  body.dataset.built='1';
+  const [li,si]=key.split('_').map(Number);
+  const s=LESSONS[li].steps[si];
+
+  if(s.type==='e'||s.type==='x'||s.type==='c'){
+    body.innerHTML=s.html;
+  }
+  else if(s.type==='t'){
+    if(s.fullcode){
+      // Full HTML editor
+      body.innerHTML=s.consigne+`
+<div><div class="elabel"><span class="elabel-dot" style="background:#f97316"></span>HTML + CSS complet (modifie tout !)</div>
+<textarea class="ced" id="${s.eid}" rows="20" onkeydown="htab(event)" style="min-height:220px"></textarea></div>
+<div class="rrow">
+  <button class="btnrun" onclick="runFull('${s.eid}','fr${s.eid}')">▶ Exécuter</button>
+  <button class="btnrst" onclick="rstFull('${s.eid}',${li},${si})">↺ Reset</button>
+</div>
+<div class="preview-wrap">
+  <div class="preview-titlebar">
+    <div class="ptdots"><div class="ptdot" style="background:#ff5f56"></div><div class="ptdot" style="background:#ffbd2e"></div><div class="ptdot" style="background:#27c93f"></div></div>
+    <div class="pt-url">aperçu navigateur</div>
+  </div>
+  <iframe class="pframe" id="fr${s.eid}" style="height:300px" sandbox="allow-scripts allow-same-origin"></iframe>
+</div>`;
+      setTimeout(()=>{const el=document.getElementById(s.eid);if(el){el.value=s.fullcode;runFull(s.eid,'fr'+s.eid);}},150);
+    } else {
+      // Split HTML + CSS editor
+      body.innerHTML=s.consigne+`
+<div class="editor-panel">
+  <div><div class="elabel"><span class="elabel-dot" style="background:#f97316"></span>HTML</div>
+  <textarea class="ced" id="${s.eid}_h" rows="12" onkeydown="htab(event)"></textarea></div>
+  <div><div class="elabel"><span class="elabel-dot" style="background:#60a5fa"></span>CSS</div>
+  <textarea class="ced" id="${s.eid}_c" rows="12" onkeydown="htab(event)"></textarea></div>
+</div>
+<div class="rrow">
+  <button class="btnrun" onclick="runSplit('${s.eid}','fr${s.eid}')">▶ Exécuter</button>
+  <button class="btnrst" onclick="rstSplit('${s.eid}',${li},${si})">↺ Reset</button>
+</div>
+<div class="preview-wrap">
+  <div class="preview-titlebar">
+    <div class="ptdots"><div class="ptdot" style="background:#ff5f56"></div><div class="ptdot" style="background:#ffbd2e"></div><div class="ptdot" style="background:#27c93f"></div></div>
+    <div class="pt-url">aperçu navigateur</div>
+  </div>
+  <iframe class="pframe" id="fr${s.eid}" style="height:260px" sandbox="allow-scripts allow-same-origin"></iframe>
+</div>`;
+      setTimeout(()=>{
+        const eh=document.getElementById(s.eid+'_h');
+        const ec=document.getElementById(s.eid+'_c');
+        if(eh)eh.value=s.html;if(ec)ec.value=s.css;
+        runSplit(s.eid,'fr'+s.eid);
+      },150);
+    }
+  }
+  else if(s.type==='resp'){
+    // Responsive viewer with size buttons
+    body.innerHTML=s.consigne+`
+<div class="rrow" style="margin-top:8px">
+  <button class="btnrun" onclick="updateResp('${s.eid}')">▶ Exécuter</button>
+  <button class="btnrst" onclick="rstResp('${s.eid}',${li},${si})">↺ Reset</button>
+</div>
+<div><div class="elabel"><span class="elabel-dot" style="background:#f97316"></span>HTML + CSS complet</div>
+<textarea class="ced" id="${s.eid}" rows="14" onkeydown="htab(event)" style="min-height:180px"></textarea></div>
+<div class="resp-controls">
+  <span class="resp-label">📺 Taille de l'écran :</span>
+  <button class="resp-btn on" id="rb_mob" onclick="setSize('${s.eid}',360,600,'mob')">📱 Mobile (360px)</button>
+  <button class="resp-btn" id="rb_tab" onclick="setSize('${s.eid}',768,600,'tab')">📟 Tablette (768px)</button>
+  <button class="resp-btn" id="rb_desk" onclick="setSize('${s.eid}',1024,600,'desk')">🖥️ Desktop (1024px)</button>
+  <span class="resp-size-info" id="sinfo_${s.eid}">360px × 600px</span>
+</div>
+<div class="resp-container" id="rc_${s.eid}">
+  <div class="resp-inner" id="ri_${s.eid}" style="width:360px">
+    <iframe class="resp-frame" id="fr${s.eid}" style="height:520px" sandbox="allow-scripts allow-same-origin"></iframe>
+  </div>
+</div>`;
+    setTimeout(()=>{
+      const el=document.getElementById(s.eid);
+      if(el){el.value=s.fullcode;updateResp(s.eid);}
+    },150);
+  }
+  else if(s.type==='q'){
+    body.innerHTML=`<div class="qq">${s.q}</div><div class="qopts">
+${s.opts.map((o,i)=>`<button class="qopt" id="qo${key}${i}" onclick="doQ('${key}',${i},${s.ans},\`${s.expl.replace(/`/g,"'").replace(/\n/g,' ')}\`)">${o}</button>`).join('')}
+</div><div class="qfb" id="qf${key}"></div>`;
+  }
+}
+
+function runSplit(eid,frid){
+  const h=document.getElementById(eid+'_h');
+  const c=document.getElementById(eid+'_c');
+  const fr=document.getElementById(frid);
+  if(!h||!c||!fr)return;
+  fr.srcdoc=`<!DOCTYPE html><html><head><meta charset="UTF-8"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:sans-serif}\n${c.value}\n</style></head><body>${h.value}</body></html>`;
+}
+
+function runFull(eid,frid){
+  const el=document.getElementById(eid);
+  const fr=document.getElementById(frid);
+  if(el&&fr)fr.srcdoc=el.value;
+}
+
+function updateResp(eid){
+  const el=document.getElementById(eid);
+  const fr=document.getElementById('fr'+eid);
+  if(el&&fr)fr.srcdoc=el.value;
+}
+
+let currentSize={};
+function setSize(eid,w,h,mode){
+  const ri=document.getElementById('ri_'+eid);
+  const fr=document.getElementById('fr'+eid);
+  const info=document.getElementById('sinfo_'+eid);
+  if(ri){ri.style.width=w+'px';}
+  if(fr){fr.style.height=h+'px';}
+  if(info)info.textContent=w+'px × '+h+'px';
+  ['mob','tab','desk'].forEach(m=>{
+    const btn=document.getElementById('rb_'+m);
+    if(btn)btn.classList.toggle('on',m===mode);
+  });
+}
+
+function rstSplit(eid,li,si){
+  const s=LESSONS[li].steps[si];
+  const eh=document.getElementById(eid+'_h');
+  const ec=document.getElementById(eid+'_c');
+  if(eh)eh.value=s.html;if(ec)ec.value=s.css;
+  runSplit(eid,'fr'+eid);
+}
+
+function rstFull(eid,li,si){
+  const s=LESSONS[li].steps[si];
+  const el=document.getElementById(eid);
+  if(el){el.value=s.fullcode;runFull(eid,'fr'+eid);}
+}
+
+function rstResp(eid,li,si){
+  const s=LESSONS[li].steps[si];
+  const el=document.getElementById(eid);
+  if(el){el.value=s.fullcode;updateResp(eid);setSize(eid,360,600,'mob');}
+}
+
+function doQ(key,ch,ans,expl){
+  const fb=document.getElementById('qf'+key);
+  if(fb.classList.contains('ok')||fb.classList.contains('ko'))return;
+  document.querySelectorAll(`[id^="qo${key}"]`).forEach((b,i)=>{
+    b.disabled=true;
+    if(i===ans)b.classList.add('good');
+    if(i===ch&&ch!==ans)b.classList.add('bad');
+  });
+  fb.innerHTML=ch===ans?'✅ '+expl:'❌ Pas tout à fait. '+expl;
+  fb.className='qfb '+(ch===ans?'ok':'ko');
+}
+
+function htab(e){
+  if(e.key!=='Tab')return;
+  e.preventDefault();
+  const el=e.target,s=el.selectionStart;
+  el.value=el.value.substring(0,s)+'  '+el.value.substring(el.selectionEnd);
+  el.selectionStart=el.selectionEnd=s+2;
+}
+
+buildNav();
+buildAll();
+</script>
+</body>
+</html>
